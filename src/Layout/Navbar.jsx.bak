@@ -1,0 +1,564 @@
+import React, { useState, useEffect } from "react";
+import { FaBarsProgress } from "react-icons/fa6";
+import Logo from "@/assets/images/logo/Logo.png";
+import { FaBarsStaggered } from "react-icons/fa6";
+
+const Navbar = () => {
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [isProgramsOpen, setIsProgramsOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
+  const closeSidebar = () => {
+    setIsSidebarOpen(false);
+    setIsProgramsOpen(false);
+    setOpenDropdown(null);
+  };
+
+  // Close sidebar on escape key
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        closeSidebar();
+      }
+    };
+
+    if (isSidebarOpen) {
+      document.addEventListener("keydown", handleEscape);
+      document.body.style.overflow = "hidden";
+    }
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = "unset";
+    };
+  }, [isSidebarOpen]);
+
+  return (
+    <>
+      {/* Desktop Navbar */}
+      <nav className="w-full hidden lg:block bg-transparent dark:bg-black/50 fixed top-0 left-0 z-50 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 overflow-visible">
+            {/* Left side - Logo */}
+            <div className="flex-shrink-0 flex items-center">
+              <a href="/">
+                <img src={Logo} alt="Logo" className="h-10 w-auto" />
+              </a>
+            </div>
+
+            {/* Right side - Navigation Links */}
+            <div className="hidden lg:flex lg:items-stretch lg:gap-6 h-full">
+              {/* Programs dropdown */}
+              <div
+                className="relative"
+                onMouseEnter={() => setIsProgramsOpen(true)}
+                onMouseLeave={() => setIsProgramsOpen(false)}
+              >
+                <button className="flex items-center h-full text-gray-700 dark:text-gray-200  rounded-lg text-sm font-medium transition-colors duration-200 relative after:absolute after:top-1/2 after:translate-y-2 after:left-0 after:w-0 after:h-0.5 after:bg-white dark:after:bg-white after:transition-all after:duration-300 hover:after:w-full">
+                  Programs
+                  <svg
+                    className={`ml-1 w-4 h-4 transform transition-transform duration-200 ${isProgramsOpen ? "rotate-180" : ""}`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </button>
+
+                {isProgramsOpen && (
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 w-72 bg-white/30 dark:bg-black/40 backdrop-blur-[90%] bg-clip-padding rounded-xl shadow-xl py-2 z-10 border border-gray-200 dark:border-gray-700 animate-in slide-in-from-top-2 fade-in duration-200">
+                    <a
+                      href="/preschool"
+                      className="block px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-transparent dark:hover:bg-transparent hover:text-blue-600 dark:hover:text-blue-400  transition-colors duration-150"
+                    >
+                      Preschool Piano Program
+                    </a>
+                    <a
+                      href="/kids_teens"
+                      className="block px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-transparent dark:hover:bg-transparent hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-150"
+                    >
+                      Kids & Teens Piano Program
+                    </a>
+                    <a
+                      href="/adult"
+                      className="block px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-transparent dark:hover:bg-transparent hover:text-blue-600 dark:hover:text-blue-400  transition-colors duration-150"
+                    >
+                      Adult Piano Program (18+)
+                    </a>
+                    <a
+                      href="/professional"
+                      className="block px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-transparent dark:hover:bg-transparent hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-150"
+                    >
+                      Professional piano program
+                    </a>
+                  </div>
+                )}
+              </div>
+
+              <a
+                href="#"
+                className="self-center w-max text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-white dark:after:bg-white after:transition-all after:duration-300 hover:after:w-full"
+              >
+                Online Class
+              </a>
+              <a
+                href="#"
+                className="self-center text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-white dark:after:bg-white after:transition-all after:duration-300 hover:after:w-full"
+              >
+                Certification
+              </a>
+
+              <a
+                href="#"
+                className="self-center text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-white dark:after:bg-white after:transition-all after:duration-300 hover:after:w-full"
+              >
+                Performance
+              </a>
+              <a
+                href="#"
+                className="self-center text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-white dark:after:bg-white after:transition-all after:duration-300 hover:after:w-full"
+              >
+                Gallery
+              </a>
+              {/* Careers - Removed dropdown behavior */}
+              <div className="relative flex items-center h-full">
+                <a
+                  href="/career"
+                  className="self-center w-max text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-white dark:after:bg-white after:transition-all after:duration-300 hover:after:w-full"
+                >
+                  Careers
+                </a>
+              </div>
+                <button className="flex items-center h-full text-gray-700 dark:text-gray-200  rounded-lg text-sm font-medium transition-colors duration-200 relative after:absolute after:top-1/2 after:translate-y-2 after:left-0 after:w-0 after:h-0.5 after:bg-white dark:after:bg-white after:transition-all after:duration-300 hover:after:w-full">
+                  Programs
+                  <svg
+                    className={`ml-1 w-4 h-4 transform transition-transform duration-200 ${isProgramsOpen ? "rotate-180" : ""
+                      }`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </button>
+
+                {isProgramsOpen && (
+                  <div
+                    className="absolute top-full left-1/2 -translate-x-1/2 w-72
+      bg-white/30 dark:bg-black/40
+      backdrop-blur-[90%] bg-clip-padding
+      rounded-xl shadow-xl py-2 z-10
+      border border-gray-200 dark:border-gray-700
+      animate-in slide-in-from-top-2 fade-in duration-200"
+                  >
+                    <a
+                      href="/preschool"
+                      className="block px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-transparent dark:hover:bg-transparent hover:text-blue-600 dark:hover:text-blue-400  transition-colors duration-150"
+                    >
+                      Preschool Piano Program
+                    </a>
+                    <a
+                      href="/kids_teens"
+                      className="block px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-transparent dark:hover:bg-transparent hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-150"
+                    >
+                      Kids & Teens Piano Program
+                    </a>
+                    <a
+                      href="/adult"
+                      className="block px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-transparent dark:hover:bg-transparent hover:text-blue-600 dark:hover:text-blue-400  transition-colors duration-150"
+                    >
+                      Adult Piano Program (18+)
+                    </a>
+                    <a
+                      href="/professional"
+                      className="block px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-transparent dark:hover:bg-transparent hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-150"
+                    >
+                      Professional piano program
+                    </a>
+                  </div>
+                )}
+              </div>
+
+              <a
+                href="#"
+                className="self-center text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-white dark:after:bg-white after:transition-all after:duration-300 hover:after:w-full"
+              >
+                Performances
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Header */}
+      <div
+        className="lg:hidden flex justify-between items-center p-4 bg-black shadow-md dark:bg-black fixed w-full top-0 z-40"
+        style={{ top: "env(safe-area-inset-top)" }}
+      >
+        <div className="flex-shrink-0">
+          <a href="/">
+            <img src={Logo} alt="Logo" className="h-8 w-auto" />
+          </a>
+        </div>
+        <button
+          onClick={toggleSidebar}
+          className="relative w-10 h-10 text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-lg transition-colors duration-200"
+          aria-label="Toggle menu"
+        >
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div
+              className={`transform transition-all duration-300 ${isSidebarOpen ? "rotate-90 opacity-0" : "rotate-0 opacity-100"
+                }`}
+            >
+              <FaBarsStaggered className="h-6 w-6 text-gray-700 dark:text-gray-200" />
+            </div>
+            <div
+              className={`absolute transform transition-all duration-300 ${isSidebarOpen ? "rotate-0 opacity-100" : "rotate-90 opacity-0"
+                }`}
+            >
+              <svg
+                className="h-6 w-6 text-gray-700 dark:text-gray-200"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      {/* Mobile Sidebar Overlay and Sidebar */}
+      <div
+        className={`lg:hidden fixed inset-0 z-50 ${isSidebarOpen ? "pointer-events-auto" : "pointer-events-none"
+          }`}
+      >
+        {/* Backdrop */}
+        {/* <div
+          className={`fixed inset-0 bg-black transition-opacity duration-300 ease-in-out ${
+            isSidebarOpen ? "opacity-50" : "opacity-0"
+          }`}
+          onClick={closeSidebar}
+        /> */}
+
+        {/* Sidebar */}
+        <div
+          className={`fixed right-0 top-0 bg-white dark:bg-black h-[100dvh] w-80 max-w-[85vw] shadow-2xl transform transition-transform duration-300 ease-in-out ${isSidebarOpen ? "translate-x-0" : "translate-x-full"
+            }`}
+        >
+          {/* Header */}
+          <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+            <div className="flex-shrink-0">
+              <img src={Logo} alt="Logo" className="h-8 w-auto" />
+            </div>
+            <button
+              onClick={closeSidebar}
+              className="w-10 h-10 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-lg transition-colors duration-200"
+              aria-label="Close menu"
+            >
+              <svg
+                className="h-6 w-6 m-auto"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+          </div>
+
+          {/* Navigation Links */}
+          <div className="flex-1 overflow-y-auto py-6">
+            <div className="px-6 space-y-3">
+              {/* Programs Dropdown */}
+              <div className="space-y-1">
+                <button
+                  className="flex items-center justify-between w-full px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400 rounded-xl transition-colors duration-200"
+                  onClick={() =>
+                    setOpenDropdown(
+                      openDropdown === "programs" ? null : "programs"
+                    )
+                  }
+                >
+                  <span
+                    className={`transition-transform duration-200 ${openDropdown === "programs" ? "scale-120 font-bold " : ""
+                      }`}
+                  >
+                    Programs
+                  </span>
+                  <svg
+                    className={`w-5 h-5 transform transition-transform duration-200 ${openDropdown === "programs" ? "rotate-180" : ""
+                      }`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </button>
+
+                <div
+                  className={`overflow-hidden transition-all duration-300 ease-in-out ${openDropdown === "programs"
+                    ? "max-h-64 opacity-100"
+                    : "max-h-0 opacity-0"
+                    }`}
+                >
+                  <div className="pl-4 pr-4 space-y-1">
+                    <a
+                      href="/preschool"
+                      className="flex items-center space-x-2 py-3 px-4 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200"
+                    >
+                      <FaBarsProgress className="h-5 w-5 text-gray-600 dark:text-gray-400" />
+                      <span>Preschool Piano Program</span>
+                    </a>
+                    <a
+                      href="/kids_teens"
+                      className="flex items-center space-x-2 py-3 px-4 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200"
+                    >
+                      <FaBarsProgress className="h-5 w-5 text-gray-600 dark:text-gray-400" />
+                      <span>Kids & Teens Piano Program</span>
+                    </a>
+                    <a
+                      href="/adult"
+                      className="flex items-center space-x-2 py-3 px-4 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200"
+                    >
+                      <FaBarsProgress className="h-5 w-5 text-gray-600 dark:text-gray-400" />
+                      <span>Adult Piano Program (18+)</span>
+                    </a>
+                    <a
+                      href="/professional"
+                      className="flex items-center space-x-2 py-3 px-4 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200"
+                    >
+                      <FaBarsProgress className="h-5 w-5 text-gray-600 dark:text-gray-400" />
+                      <span>Professional piano program</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href="#"
+                className="flex items-center px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400 rounded-xl transition-colors duration-200 group"
+              >
+                <span>Online Class</span>
+                <svg
+                  className="ml-auto w-5 h-5 opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all duration-200"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+              </a>
+
+              <a
+                href="#"
+                className="flex items-center px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400 rounded-xl transition-colors duration-200 group"
+              >
+                <span>Certification</span>
+                <svg
+                  className="ml-auto w-5 h-5 opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all duration-200"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+              </a>
+
+              <a
+                href="#"
+                className="flex items-center px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400 rounded-xl transition-colors duration-200 group"
+              >
+                <span>Performance</span>
+                <svg
+                  className="ml-auto w-5 h-5 opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all duration-200"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+              </a>
+
+              <a
+                href="#"
+                className="flex items-center px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400 rounded-xl transition-colors duration-200 group"
+              >
+                <span>Gallery</span>
+                <svg
+                  className="ml-auto w-5 h-5 opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all duration-200"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+              </a>
+
+              {/* Careers Section */}
+              <div className="space-y-1">
+                <div className="flex items-center justify-between w-full px-4 py-3 text-gray-800 dark:text-gray-200 rounded-xl">
+                  <a href="/career">
+                    <span className="font-medium">Careers</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Programs Dropdown */}
+              <div className="space-y-1">
+                <button
+                  className="flex items-center justify-between w-full px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400 rounded-xl transition-colors duration-200"
+                  onClick={() =>
+                    setOpenDropdown(
+                      openDropdown === "programs" ? null : "programs"
+                    )
+                  }
+                >
+                  <span
+                    className={`transition-transform duration-200 ${openDropdown === "programs" ? "scale-120 font-bold " : ""
+                      }`}
+                  >
+                    Programs
+                  </span>
+                  <svg
+                    className={`w-5 h-5 transform transition-transform duration-200 ${openDropdown === "programs" ? "rotate-180" : ""
+                      }`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </button>
+
+                <div
+                  className={`overflow-hidden transition-all duration-300 ease-in-out ${openDropdown === "programs"
+                    ? "max-h-64 opacity-100"
+                    : "max-h-0 opacity-0"
+                    }`}
+                >
+                  <div className="pl-4 pr-4 space-y-1">
+                    <a
+                      href="/preschool"
+                      className="flex items-center space-x-2 py-3 px-4 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200"
+                    >
+                      <FaBarsProgress className="h-5 w-5 text-gray-600 dark:text-gray-400" />
+                      <span>Preschool Piano Program</span>
+                    </a>
+                    <a
+                      href="/kids_teens"
+                      className="flex items-center space-x-2 py-3 px-4 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200"
+                    >
+                      <FaBarsProgress className="h-5 w-5 text-gray-600 dark:text-gray-400" />
+                      <span>Kids & Teens Piano Program</span>
+                    </a>
+                    <a
+                      href="/adult"
+                      className="flex items-center space-x-2 py-3 px-4 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200"
+                    >
+                      <FaBarsProgress className="h-5 w-5 text-gray-600 dark:text-gray-400" />
+                      <span>Adult Piano Program (18+)</span>
+                    </a>
+                    <a
+                      href="/professional"
+                      className="flex items-center space-x-2 py-3 px-4 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200"
+                    >
+                      <FaBarsProgress className="h-5 w-5 text-gray-600 dark:text-gray-400" />
+                      <span>Professional piano program</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href="#"
+                className="flex items-center px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400 rounded-xl transition-colors duration-200 group"
+              >
+                <span>Performances</span>
+                <svg
+                  className="ml-auto w-5 h-5 opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all duration-200"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          {/* Footer */}
+          {/* <div className="p-6 border-t border-gray-200 dark:border-gray-700">
+            <p className="text-sm text-gray-500 dark:text-gray-400 text-center">
+              © 2025 Philip Piano. All rights reserved.
+            </p>
+          </div> */}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Navbar;
